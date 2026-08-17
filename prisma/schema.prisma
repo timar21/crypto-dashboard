@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  
+}
+
+// Our Database Table to store favorite coins
+model Watchlist {
+  id        String   @id @default(uuid())
+  coinId    String   @unique  // e.g., "bitcoin"
+  name      String            // e.g., "Bitcoin"
+  symbol    String            // e.g., "btc"
+  image     String            // Logo image URL
+  price     Float             // Current price
+  createdAt DateTime @default(now())
+}
